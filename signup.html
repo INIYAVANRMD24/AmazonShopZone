@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - ShopZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-logo">
+            <a href="index.html">
+                <i class="fas fa-shopping-cart"></i>
+                <span>ShopZone</span>
+            </a>
+        </div>
+        
+        <div class="auth-box">
+            <h1>Create Account</h1>
+            
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required 
+                           placeholder="First and last name">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="Enter your email">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required 
+                           placeholder="Enter mobile number" pattern="[0-9]{10}">
+                    <span class="error-message" id="phone-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" required 
+                               placeholder="At least 6 characters" minlength="6">
+                        <button type="button" class="toggle-password" id="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="password-hint">
+                        <i class="fas fa-info-circle"></i> 
+                        Passwords must be at least 6 characters.
+                    </span>
+                    <span class="error-message" id="password-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required 
+                           placeholder="Re-enter password">
+                    <span class="error-message" id="confirm-password-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" required 
+                              placeholder="Enter your full address" rows="3"></textarea>
+                    <span class="error-message" id="address-error"></span>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-full" id="signup-btn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </span>
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            
+            <button class="btn-google" id="google-signup">
+                <i class="fab fa-google"></i>
+                Sign up with Google
+            </button>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </div>
+        
+        <div class="auth-terms">
+            <p>By creating an account, you agree to ShopZone's 
+                <a href="#">Conditions of Use</a> and 
+                <a href="#">Privacy Notice</a>.
+            </p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            
+            // Check if already logged in
+            firebase.auth().onAuthStateChanged(function(user) {
+                if (user) {
+                    window.location.href = 'orders.html';
+                }
+            });
+            
+            // Signup form submission
+            document.getElementById('signup-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                const address = document.getElementById('address').value;
+                const btn = document.getElementById('signup-btn');
+                
+                // Validate passwords match
+                if (password !== confirmPassword) {
+                    showToast('Passwords do not match!', 'error');
+                    return;
+                }
+                
+                // Show loader
+                btn.querySelector('.btn-text').style.display = 'none';
+                btn.querySelector('.btn-loader').style.display = 'inline-block';
+                btn.disabled = true;
+                
+                try {
+                    await signupUser(email, password, name, phone, address);
+                    showToast('Account created successfully!', 'success');
+                    
+                    // Create some sample orders for new user
+                    await createSampleOrders();
+                    
+                    setTimeout(() => {
+                        window.location.href = 'orders.html';
+                    }, 1500);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                    btn.querySelector('.btn-text').style.display = 'inline-block';
+                    btn.querySelector('.btn-loader').style.display = 'none';
+                    btn.disabled = false;
+                }
+            });
+            
+            // Toggle password visibility
+            document.getElementById('toggle-password').addEventListener('click', function() {
+                const passwordInput = document.getElementById('password');
+                const icon = this.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+            
+            // Google Sign Up
+            document.getElementById('google-signup').addEventListener('click', async function() {
+                try {
+                    await googleSignIn();
+                    showToast('Account created successfully!', 'success');
+                    await createSampleOrders();
+                    setTimeout(() => {
+                        window.location.href = 'orders.html';
+                    }, 1500);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

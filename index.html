@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Your One Stop Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>ShopZone</span>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <select id="category-select">
+                    <option value="all">All</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home & Kitchen</option>
+                    <option value="books">Books</option>
+                </select>
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="nav-item" id="auth-section">
+                    <a href="login.html" id="login-link">
+                        <i class="fas fa-user"></i>
+                        <span>Hello, Sign in</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="orders.html">
+                        <i class="fas fa-box"></i>
+                        <span>Returns & Orders</span>
+                    </a>
+                </div>
+                <div class="nav-item cart">
+                    <a href="#cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sub-nav">
+            <ul>
+                <li><a href="#"><i class="fas fa-bars"></i> All</a></li>
+                <li><a href="#">Today's Deals</a></li>
+                <li><a href="#">Customer Service</a></li>
+                <li><a href="#">Gift Cards</a></li>
+                <li><a href="#">Sell</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200" alt="Shopping">
+                <div class="hero-content">
+                    <h1>Welcome to ShopZone</h1>
+                    <p>Discover amazing deals on millions of products</p>
+                    <a href="orders.html" class="btn-primary">View Your Orders</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Delivery</h3>
+                    <p>On orders over $50</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure checkout</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated support team</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions Section -->
+    <section class="quick-actions">
+        <div class="container">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="orders.html" class="action-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>My Orders</h3>
+                    <p>View and manage your orders</p>
+                </a>
+                <a href="orders.html#track" class="action-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Track Package</h3>
+                    <p>Real-time order tracking</p>
+                </a>
+                <a href="#" class="action-card" id="cancel-action">
+                    <i class="fas fa-times-circle"></i>
+                    <h3>Cancel Order</h3>
+                    <p>Cancel pending orders</p>
+                </a>
+                <a href="#" class="action-card">
+                    <i class="fas fa-receipt"></i>
+                    <h3>Download Invoice</h3>
+                    <p>Get order receipts</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <a href="#top">Back to top</a>
+        </div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Get to Know Us</h4>
+                        <ul>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Investor Relations</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Make Money with Us</h4>
+                        <ul>
+                            <li><a href="#">Sell products</a></li>
+                            <li><a href="#">Become an Affiliate</a></li>
+                            <li><a href="#">Advertise Your Products</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Payment Methods</h4>
+                        <ul>
+                            <li><a href="#">Credit Cards</a></li>
+                            <li><a href="#">Debit Cards</a></li>
+                            <li><a href="#">Net Banking</a></li>
+                            <li><a href="#">UPI</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Let Us Help You</h4>
+                        <ul>
+                            <li><a href="#">Your Account</a></li>
+                            <li><a href="orders.html">Your Orders</a></li>
+                            <li><a href="#">Returns & Replacements</a></li>
+                            <li><a href="#">Help</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopZone. All rights reserved. | Amazon Clone Project</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            loadFeaturedProducts();
+        });
+    </script>
+</body>
+</html>

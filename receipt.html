@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Receipt - ShopZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .receipt-container {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 20px !important;
+            }
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body class="receipt-page">
+    <!-- Header (No Print) -->
+    <header class="header no-print">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>ShopZone</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <a href="orders.html" class="btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Orders
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Action Buttons (No Print) -->
+            <div class="receipt-actions no-print">
+                <button class="btn-primary" id="print-receipt">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <button class="btn-secondary" id="download-pdf">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button class="btn-secondary" id="email-receipt">
+                    <i class="fas fa-envelope"></i> Email Receipt
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loading-state">
+                <div class="spinner"></div>
+                <p>Loading receipt...</p>
+            </div>
+
+            <!-- Receipt Container -->
+            <div class="receipt-container" id="receipt-container" style="display: none;">
+                <!-- Receipt Header -->
+                <div class="receipt-header">
+                    <div class="company-info">
+                        <div class="company-logo">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>ShopZone</span>
+                        </div>
+                        <p>123 Commerce Street</p>
+                        <p>New York, NY 10001</p>
+                        <p>support@shopzone.com</p>
+                        <p>+1 (800) 123-4567</p>
+                    </div>
+                    <div class="receipt-title">
+                        <h1>INVOICE</h1>
+                        <div class="receipt-meta">
+                            <p><strong>Invoice #:</strong> <span id="invoice-number"></span></p>
+                            <p><strong>Order ID:</strong> <span id="receipt-order-id"></span></p>
+                            <p><strong>Date:</strong> <span id="receipt-date"></span></p>
+                            <p><strong>Status:</strong> <span id="receipt-status" class="status-badge"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing & Shipping Info -->
+                <div class="receipt-addresses">
+                    <div class="address-block">
+                        <h3>Bill To:</h3>
+                        <p id="billing-name"></p>
+                        <p id="billing-email"></p>
+                        <p id="billing-phone"></p>
+                    </div>
+                    <div class="address-block">
+                        <h3>Ship To:</h3>
+                        <p id="shipping-address-receipt"></p>
+                    </div>
+                </div>
+
+                <!-- Order Items Table -->
+                <div class="receipt-items">
+                    <table class="receipt-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Item Description</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receipt-items-body">
+                            <!-- Items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="receipt-summary">
+                    <div class="summary-details">
+                        <div class="payment-info">
+                            <h3>Payment Information</h3>
+                            <p><strong>Method:</strong> <span id="payment-method-receipt"></span></p>
+                            <p><strong>Transaction ID:</strong> <span id="transaction-id"></span></p>
+                            <p><strong>Payment Status:</strong> <span class="payment-status">Paid</span></p>
+                        </div>
+                    </div>
+                    <div class="summary-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal"></span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="shipping-cost">$5.99</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (8%):</span>
+                            <span id="tax-amount"></span>
+                        </div>
+                        <div class="total-row discount" id="discount-row" style="display: none;">
+                            <span>Discount:</span>
+                            <span id="discount-amount"></span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total:</span>
+                            <span id="grand-total"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt Footer -->
+                <div class="receipt-footer">
+                    <div class="footer-notes">
+                        <h4>Notes:</h4>
+                        <p>Thank you for shopping with ShopZone! If you have any questions about your order, 
+                           please contact our customer support team.</p>
+                    </div>
+                    <div class="footer-terms">
+                        <h4>Terms & Conditions:</h4>
+                        <ul>
+                            <li>Returns accepted within 30 days of delivery</li>
+                            <li>Items must be unused and in original packaging</li>
+                            <li>Refunds processed within 5-7 business days</li>
+                        </ul>
+                    </div>
+                    <div class="footer-barcode">
+                        <div class="barcode">
+                            <div class="barcode-lines"></div>
+                            <span id="barcode-number"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signature Line -->
+                <div class="signature-section">
+                    <div class="signature-line">
+                        <span>Authorized Signature</span>
+                    </div>
+                    <div class="signature-line">
+                        <span>Customer Signature</span>
+                    </div>
+                </div>
+
+                <!-- Thank You Message -->
+                <div class="thank-you">
+                    <p>Thank you for your business!</p>
+                    <p class="website">www.shopzone.com</p>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="error-state" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Receipt Not Found</h2>
+                <p>We couldn't find the receipt for this order.</p>
+                <a href="orders.html" class="btn-primary">View All Orders</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <!-- html2pdf for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script src="js/app.js"></script>
+        <script>
+        let currentOrder = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            
+            // Check authentication
+            firebase.auth().onAuthStateChanged(async function(user) {
+                if (user) {
+                    await loadReceipt(user);
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            // Print receipt
+            document.getElementById('print-receipt').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Download PDF
+            document.getElementById('download-pdf').addEventListener('click', function() {
+                downloadPDF();
+            });
+            
+            // Email receipt
+            document.getElementById('email-receipt').addEventListener('click', function() {
+                emailReceipt();
+            });
+        });
+        
+        async function loadReceipt(user) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+            
+            if (!orderId) {
+                showError();
+                return;
+            }
+            
+            try {
+                currentOrder = await getOrderById(orderId);
+                
+                if (!currentOrder) {
+                    showError();
+                    return;
+                }
+                
+                // Get user details
+                const userDetails = await getUserDetails(user.uid);
+                
+                document.getElementById('loading-state').style.display = 'none';
+                document.getElementById('receipt-container').style.display = 'block';
+                
+                renderReceipt(currentOrder, user, userDetails);
+                
+            } catch (error) {
+                console.error('Error loading receipt:', error);
+                showError();
+            }
+        }
+        
+        function renderReceipt(order, user, userDetails) {
+            // Invoice details
+            document.getElementById('invoice-number').textContent = `INV-${order.id.substring(0, 8).toUpperCase()}`;
+            document.getElementById('receipt-order-id').textContent = order.id;
+            document.getElementById('receipt-date').textContent = formatDate(order.orderDate);
+            
+            const statusBadge = document.getElementById('receipt-status');
+            statusBadge.textContent = formatStatus(order.status);
+            statusBadge.className = `status-badge ${getStatusClass(order.status)}`;
+            
+            // Billing info
+            document.getElementById('billing-name').textContent = userDetails?.name || user.displayName || 'Customer';
+            document.getElementById('billing-email').textContent = user.email;
+            document.getElementById('billing-phone').textContent = userDetails?.phone || 'N/A';
+            
+            // Shipping address
+            document.getElementById('shipping-address-receipt').textContent = order.shippingAddress;
+            
+            // Order items
+            const itemsBody = document.getElementById('receipt-items-body');
+            let subtotal = 0;
+            
+            itemsBody.innerHTML = order.items.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>
+                            <div class="item-description">
+                                <strong>${item.name}</strong>
+                                <small>SKU: ${generateSKU(item.name)}</small>
+                            </div>
+                        </td>
+                        <td>${item.quantity}</td>
+                        <td>$${item.price.toFixed(2)}</td>
+                        <td>$${itemTotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Calculate totals
+            const shipping = 5.99;
+            const tax = subtotal * 0.08;
+            const grandTotal = subtotal + shipping + tax;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax-amount').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('grand-total').textContent = `$${grandTotal.toFixed(2)}`;
+            
+            // Payment info
+            document.getElementById('payment-method-receipt').textContent = order.paymentMethod;
+            document.getElementById('transaction-id').textContent = `TXN${Date.now().toString().substring(5)}`;
+            
+            // Barcode
+            document.getElementById('barcode-number').textContent = order.id.toUpperCase();
+        }
+        
+        function generateSKU(name) {
+            return 'SKU-' + name.substring(0, 3).toUpperCase() + Math.random().toString(36).substring(2, 6).toUpperCase();
+        }
+        
+        function downloadPDF() {
+            const element = document.getElementById('receipt-container');
+            const opt = {
+                margin: 10,
+                filename: `ShopZone_Receipt_${currentOrder.id}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save();
+            showToast('PDF downloaded successfully!', 'success');
+        }
+        
+        function emailReceipt() {
+            const user = firebase.auth().currentUser;
+            if (user) {
+                // Simulate email sending
+                showToast(`Receipt sent to ${user.email}`, 'success');
+            }
+        }
+        
+        function showError() {
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('error-state').style.display = 'flex';
+        }
+        
+        function formatDate(date) {
+            if (!date) return '--';
+            const d = date.toDate ? date.toDate() : new Date(date);
+            return d.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+        
+        function formatStatus(status) {
+            return status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+        
+        function getStatusClass(status) {
+            const classes = {
+                'pending': 'status-pending',
+                'confirmed': 'status-confirmed',
+                'shipped': 'status-shipped',
+                'out_for_delivery': 'status-out',
+                'delivered': 'status-delivered',
+                'cancelled': 'status-cancelled'
+            };
+            return classes[status] || 'status-pending';
+        }
+    </script>
+</body>
+</html>

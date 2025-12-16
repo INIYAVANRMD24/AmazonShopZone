@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <div class="admin-logo">
+                <i class="fas fa-shopping-cart"></i>
+                <span>ShopZone</span>
+            </div>
+            <span class="admin-badge">ADMIN</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#orders" class="nav-link" data-section="orders">
+                <i class="fas fa-shopping-bag"></i>
+                <span>All Orders</span>
+            </a>
+            <a href="#users" class="nav-link" data-section="users">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="#products" class="nav-link" data-section="products">
+                <i class="fas fa-box"></i>
+                <span>Products</span>
+            </a>
+            <a href="#analytics" class="nav-link" data-section="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#settings" class="nav-link" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-store"></i>
+                <span>View Store</span>
+            </a>
+            <a href="#" class="nav-link" id="admin-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="admin-search">
+                    <input type="text" placeholder="Search orders, users..." id="admin-search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="admin-notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+                </div>
+                <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=ff9900&color=fff" alt="Admin">
+                    <span id="admin-name">Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="admin-section active" id="section-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #4CAF50;">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-orders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #2196F3;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-revenue">$0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FF9800;">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pending-orders">0</h3>
+                        <p>Pending Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #9C27B0;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-users">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="admin-card">
+                <div class="card-header">
+                    <h2>Recent Orders</h2>
+                    <a href="#orders" class="view-all" data-section="orders">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table" id="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders-body">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-grid">
+                <div class="admin-card quick-action">
+                    <h3>Order Status Distribution</h3>
+                    <div class="status-chart" id="status-chart">
+                        <div class="chart-bar" id="chart-pending">
+                            <span class="bar-label">Pending</span>
+                            <div class="bar" style="background: #FFC107;"></div>
+                            <span class="bar-value">0</span>
+                        </div>
+                        <div class="chart-bar" id="chart-shipped">
+                            <span class="bar-label">Shipped</span>
+                            <div class="bar" style="background: #2196F3;"></div>
+                            <span class="bar-value">0</span>
+                        </div>
+                        <div class="chart-bar" id="chart-delivered">
+                            <span class="bar-label">Delivered</span>
+                            <div class="bar" style="background: #4CAF50;"></div>
+                            <span class="bar-value">0</span>
+                        </div>
+                        <div class="chart-bar" id="chart-cancelled">
+                            <span class="bar-label">Cancelled</span>
+                            <div class="bar" style="background: #F44336;"></div>
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-card quick-action">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="add-sample-orders">
+                            <i class="fas fa-plus"></i>
+                            Add Sample Orders
+                        </button>
+                        <button class="action-btn" id="simulate-delivery">
+                            <i class="fas fa-truck"></i>
+                            Simulate Deliveries
+                        </button>
+                        <button class="action-btn" id="export-data">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Orders Section -->
+        <section class="admin-section" id="section-orders">
+            <div class="section-header">
+                <h2>All Orders</h2>
+                <div class="section-actions">
+                    <select id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="out_for_delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button class="btn-primary" id="refresh-orders">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-orders-body">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="admin-section" id="section-users">
+            <div class="section-header">
+                <h2>All Users</h2>
+            </div>
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Orders</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="admin-section" id="section-products">
+            <div class="section-header">
+                <h2>Products</h2>
+                <button class="btn-primary" id="add-product">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+            <div class="products-grid" id="admin-products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="admin-section" id="section-analytics">
+            <div class="section-header">
+                <h2>Analytics</h2>
+            </div>
+            <div class="analytics-grid">
+                <div class="admin-card">
+                    <h3>Sales Overview</h3>
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Sales chart visualization</p>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <h3>Top Products</h3>
+                    <div class="top-products-list" id="top-products">
+                        <!-- Top products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="admin-section" id="section-settings">
+            <div class="section-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="admin-card">
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label>Store Name</label>
+                        <input type="text" value="ShopZone" id="store-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Support Email</label>
+                        <input type="email" value="support@shopzone.com" id="support-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Cost</label>
+                        <input type="number" value="5.99" step="0.01" id="shipping-cost">
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Rate (%)</label>
+                        <input type="number" value="8" step="0.1" id="tax-rate">
+                    </div>
+                    <button type="submit" class="btn-primary">Save Settings</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Update Status Modal -->
+    <div class="modal" id="update-status-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Order Status</h2>
+                <button class="modal-close" id="close-status-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Order ID: <strong id="modal-order-id"></strong></p>
+                <div class="form-group">
+                    <label for="new-status">New Status:</label>
+                    <select id="new-status">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="out_for_delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group" id="location-group">
+                    <label for="status-location">Location (optional):</label>
+                    <input type="text" id="status-location" placeholder="e.g., Distribution Center, Local Hub">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-status-update">Cancel</button>
+                <button class="btn-primary" id="confirm-status-update">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script>
+        let allOrders = [];
+        let allUsers = [];
+        let currentOrderId = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            
+            // Check admin authentication
+            firebase.auth().onAuthStateChanged(async function(user) {
+                if (user) {
+                    // Check if admin (you can add admin check logic here)
+                    document.getElementById('admin-name').textContent = user.displayName || 'Admin';
+                    await loadDashboardData();
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            // Sidebar navigation
+            document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.dataset.section;
+                    showSection(section);
+                });
+            });
+            
+            // Menu toggle for mobile
+            document.getElementById('menu-toggle').addEventListener('click', function() {
+                document.querySelector('.admin-sidebar').classList.toggle('show');
+            });
+            
+            // Logout
+            document.getElementById('admin-logout').addEventListener('click', async function(e) {
+                e.preventDefault();
+                await logoutUser();
+                window.location.href = 'login.html';
+            });
+            
+            // Filter orders
+            document.getElementById('filter-status').addEventListener('change', function() {
+                filterOrdersByStatus(this.value);
+            });
+            
+            // Refresh orders
+            document.getElementById('refresh-orders').addEventListener('click', loadDashboardData);
+            
+            // Add sample orders
+            document.getElementById('add-sample-orders').addEventListener('click', async function() {
+                await createSampleOrders();
+                showToast('Sample orders added!', 'success');
+                await loadDashboardData();
+            });
+            
+            // Simulate deliveries
+            document.getElementById('simulate-delivery').addEventListener('click', async function() {
+                await simulateDeliveries();
+                showToast('Delivery simulation complete!', 'success');
+                await loadDashboardData();
+            });
+            
+            // Export data
+            document.getElementById('export-data').addEventListener('click', function() {
+                exportOrdersData();
+            });
+            
+            // Update status modal
+            document.getElementById('close-status-modal').addEventListener('click', closeStatusModal);
+            document.getElementById('cancel-status-update').addEventListener('click', closeStatusModal);
+            document.getElementById('confirm-status-update').addEventListener('click', updateOrderStatus);
+            
+            // Close modal on outside click
+            document.getElementById('update-status-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeStatusModal();
+            });
+        });
+        
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`section-${sectionName}`).classList.add('active');
+            
+            // Set active nav link
+            document.querySelector(`.nav-link[data-section="${sectionName}"]`).classList.add('active');
+            
+            // Update page title
+            document.getElementById('page-title').textContent = 
+                sectionName.charAt(0).toUpperCase() + sectionName.slice(1);
+        }
+        
+        async function loadDashboardData() {
+            try {
+                // Load all orders
+                allOrders = await getAllOrders();
+                
+                // Load all users
+                allUsers = await getAllUsers();
+                
+                // Update stats
+                updateStats();
+                
+                // Render tables
+                renderRecentOrders();
+                renderAllOrders();
+                renderUsers();
+                updateChart();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                showToast('Error loading data', 'error');
+            }
+        }
+        
+        function updateStats() {
+            document.getElementById('total-orders').textContent = allOrders.length;
+            
+            const totalRevenue = allOrders
+                .filter(o => o.status !== 'cancelled')
+                .reduce((sum, o) => sum + o.totalAmount, 0);
+            document.getElementById('total-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+            
+            const pendingOrders = allOrders.filter(o => 
+                o.status === 'pending' || o.status === 'confirmed'
+            ).length;
+            document.getElementById('pending-orders').textContent = pendingOrders;
+            
+            document.getElementById('total-users').textContent = allUsers.length;
+        }
+        
+        function updateChart() {
+            const statusCounts = {
+                pending: 0,
+                shipped: 0,
+                delivered: 0,
+                cancelled: 0
+            };
+            
+            allOrders.forEach(order => {
+                if (order.status === 'pending' || order.status === 'confirmed') {
+                    statusCounts.pending++;
+                } else if (order.status === 'shipped' || order.status === 'out_for_delivery') {
+                    statusCounts.shipped++;
+                } else if (order.status === 'delivered') {
+                    statusCounts.delivered++;
+                } else if (order.status === 'cancelled') {
+                    statusCounts.cancelled++;
+                }
+            });
+            
+            const maxCount = Math.max(...Object.values(statusCounts), 1);
+            
+            Object.keys(statusCounts).forEach(status => {
+                const chartBar = document.getElementById(`chart-${status}`);
+                if (chartBar) {
+                    const bar = chartBar.querySelector('.bar');
+                    const value = chartBar.querySelector('.bar-value');
+                    const percentage = (statusCounts[status] / maxCount) * 100;
+                    bar.style.width = `${percentage}%`;
+                    value.textContent = statusCounts[status];
+                }
+            });
+        }
+        
+        function renderRecentOrders() {
+            const tbody = document.getElementById('recent-orders-body');
+            const recentOrders = allOrders.slice(0, 5);
+            
+            tbody.innerHTML = recentOrders.map(order => createOrderRow(order)).join('');
+            
+            // Add event listeners
+            addOrderRowListeners(tbody);
+        }
+        
+        function renderAllOrders() {
+            const tbody = document.getElementById('all-orders-body');
+            tbody.innerHTML = allOrders.map(order => createOrderRow(order)).join('');
+            addOrderRowListeners(tbody);
+        }
+        
+        function createOrderRow(order) {
+            const statusClass = getStatusClass(order.status);
+            const itemNames = order.items.map(i => i.name).join(', ');
+            
+            return `
+                <tr data-order-id="${order.id}">
+                    <td><code>${order.id.substring(0, 8)}...</code></td>
+                    <td>${order.customerName || 'Customer'}</td>
+                    <td title="${itemNames}">${itemNames.substring(0, 30)}${itemNames.length > 30 ? '...' : ''}</td>
+                    <td>$${order.totalAmount.toFixed(2)}</td>
+                    <td><span class="status-badge ${statusClass}">${formatStatus(order.status)}</span></td>
+                    <td>${formatDate(order.orderDate)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon view-order" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon update-status" title="Update Status">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <a href="track-order.html?id=${order.id}" class="btn-icon" title="Track Order">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function addOrderRowListeners(tbody) {
+            tbody.querySelectorAll('.update-status').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const orderId = this.closest('tr').dataset.orderId;
+                    openStatusModal(orderId);
+                });
+            });
+            
+            tbody.querySelectorAll('.view-order').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const orderId = this.closest('tr').dataset.orderId;
+                    window.open(`receipt.html?id=${orderId}`, '_blank');
+                });
+            });
+        }
+        
+        function renderUsers() {
+            const tbody = document.getElementById('users-body');
+            
+            tbody.innerHTML = allUsers.map(user => `
+                <tr>
+                    <td><code>${user.id.substring(0, 8)}...</code></td>
+                    <td>${user.name || 'N/A'}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td>${user.orderCount || 0}</td>
+                    <td>${user.createdAt ? formatDate(user.createdAt) : 'N/A'}</td>
+                </tr>
+            `).join('');
+        }
+        
+        function filterOrdersByStatus(status) {
+            const filtered = status === 'all' 
+                ? allOrders 
+                : allOrders.filter(o => o.status === status);
+            
+            const tbody = document.getElementById('all-orders-body');
+            tbody.innerHTML = filtered.map(order => createOrderRow(order)).join('');
+            addOrderRowListeners(tbody);
+        }
+        
+        function openStatusModal(orderId) {
+            currentOrderId = orderId;
+            const order = allOrders.find(o => o.id === orderId);
+            
+            document.getElementById('modal-order-id').textContent = orderId;
+            document.getElementById('new-status').value = order.status;
+            document.getElementById('update-status-modal').classList.add('show');
+        }
+        
+        function closeStatusModal() {
+            currentOrderId = null;
+            document.getElementById('update-status-modal').classList.remove('show');
+        }
+        
+        async function updateOrderStatus() {
+            const newStatus = document.getElementById('new-status').value;
+            const location = document.getElementById('status-location').value;
+            
+            try {
+                await updateOrder(currentOrderId, newStatus, location);
+                showToast('Order status updated!', 'success');
+                closeStatusModal();
+                await loadDashboardData();
+            } catch (error) {
+                showToast('Error updating order: ' + error.message, 'error');
+            }
+        }
+        
+        async function simulateDeliveries() {
+            const pendingOrders = allOrders.filter(o => 
+                o.status !== 'delivered' && o.status !== 'cancelled'
+            );
+            
+            for (const order of pendingOrders.slice(0, 3)) {
+                const nextStatus = getNextStatus(order.status);
+                if (nextStatus) {
+                    await updateOrder(order.id, nextStatus, 'Simulated Location');
+                }
+            }
+        }
+        
+        function getNextStatus(currentStatus) {
+            const statusFlow = ['pending', 'confirmed', 'shipped', 'out_for_delivery', 'delivered'];
+            const currentIndex = statusFlow.indexOf(currentStatus);
+            return currentIndex < statusFlow.length - 1 ? statusFlow[currentIndex + 1] : null;
+        }
+        
+        function exportOrdersData() {
+            const csvContent = "data:text/csv;charset=utf-8," + 
+                "Order ID,Customer,Total,Status,Date\n" +
+                allOrders.map(o => 
+                    `${o.id},${o.customerName || 'Customer'},${o.totalAmount},${o.status},${formatDate(o.orderDate)}`
+                ).join("\n");
+            
+            const link = document.createElement("a");
+            link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", "orders_export.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('Data exported successfully!', 'success');
+        }
+        
+        function getStatusClass(status) {
+            const classes = {
+                'pending': 'status-pending',
+                'confirmed': 'status-confirmed',
+                'shipped': 'status-shipped',
+                'out_for_delivery': 'status-out',
+                'delivered': 'status-delivered',
+                'cancelled': 'status-cancelled'
+            };
+            return classes[status] || 'status-pending';
+        }
+        
+        function formatStatus(status) {
+            return status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+        
+        function formatDate(date) {
+            if (!date) return 'N/A';
+            const d = date.toDate ? date.toDate() : new Date(date);
+            return d.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+    </script>
+</body>
+</html>
